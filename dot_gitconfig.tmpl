@@ -5,7 +5,7 @@
     interactive = auto
     ui = auto
 [core]
-	excludesfile = /Users/j-chikamori/.gitignore_global
+	excludesfile = ~/.gitignore_global
     pager = less -r
     editor = vim
 	quotepath = false
@@ -81,7 +81,7 @@
 [user]
 	name = pei
 	email = peeeei0804@gmail.com
-{{ if .org -}}
+{{ if hasKey . "org" -}}
 [includeIf "gitdir:{{ .org.github_dir }}"]
     path = {{ .org.gitconfig_path }}
 {{ end -}}
