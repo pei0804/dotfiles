@@ -28,7 +28,6 @@ Vendor-neutral rules go in `dot_agents/`. `dot_claude/` holds only what Claude C
 - [Google日本語入力](https://www.google.co.jp/ime/)
 - JetBrains系
 - Chrome
-- VSCode
 - Raycast
 - StatusClock
 - NightTone

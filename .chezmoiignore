@@ -2,7 +2,6 @@ README.md
 LICENSE
 Makefile
 Brewfile
-vscode
 
 {{/* Entries that must not be published live in .chezmoiignore.local (git-ignored). */}}
 {{- $local := joinPath .chezmoi.sourceDir ".chezmoiignore.local" -}}
