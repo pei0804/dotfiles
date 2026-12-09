@@ -19,16 +19,16 @@ setopt hist_verify
 setopt auto_cd
 setopt auto_pushd
 
-# prompt
-autoload -U promptinit; promptinit
-prompt pure
-
 # ----------------------------------------
 # PATH設定
 # ----------------------------------------
 
 # Homebrew
 eval "$(/opt/homebrew/bin/brew shellenv)"
+
+# prompt
+autoload -U promptinit; promptinit
+prompt pure
 
 path=( \
   ${HOMEBREW_PREFIX}/opt/*/libexec/gnubin(N-/) \
