@@ -33,3 +33,4 @@ brew "make"
 brew "poppler"
 brew "watch"
 
+cask "font-plemol-jp-nf"
