@@ -3,7 +3,7 @@
 # ----------------------------------------
 export LANG=ja_JP.UTF-8
 typeset -U path
-export EDITOR="code --wait"
+export EDITOR=vim
 
 # コマンド履歴の設定
 HISTFILE=${HOME}/.zsh_history
