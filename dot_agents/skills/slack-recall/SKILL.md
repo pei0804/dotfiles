@@ -2,6 +2,7 @@
 description: 過去のSlack発言からチャンネル別に活動サマリーを生成する。「今週何してた？」「先週の振り返り」「Slackで何話してた？」「活動まとめ」などと聞かれたときに使う。対象はSlackの発言のみ。
 allowed-tools:
   - mcp__slack__slack_search_public_and_private
+  - mcp__Slack__slack_search_public_and_private
 ---
 
 # Slack Recall
@@ -10,7 +11,7 @@ allowed-tools:
 
 ## 前提
 
-- デフォルト期間: 過去5営業日（ユーザーが期間を指定した場合はそれに従う）
+- デフォルト期間: 直近7日（ユーザーが期間を指定した場合はそれに従う）
 - Slack user_id はローカル設定ファイルから読み込む
 
 ## 手順
@@ -41,7 +42,7 @@ include_context: false
 response_format: "concise"
 ```
 
-- `after` の日付は、今日から5営業日前（≒7日前）を設定する
+- `after` の日付は、今日から7日前を設定する（期間の指定があればその開始日）。`after` は指定日を含まないため、含めたい日の前日を渡す
 - 結果が20件ヒットした場合は `cursor` を使って次ページも取得する
 - 全件取得するまで繰り返す（ただし上限100件程度で打ち切る）
 

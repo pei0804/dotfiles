@@ -60,10 +60,10 @@ gh pr view <number> --json mergeStateStatus --jq '.mergeStateStatus'
 
 `mergeStateStatus` の値で判断:
 - `BEHIND` → ブランチ更新へ
-- `BLOCKED` → CI待機へ
+- `BLOCKED` → `gh pr checks <number>` で原因を分ける。実行中・未開始のチェックがあれば CI待機へ。失敗したチェックがあれば結果を報告してこのPRはスキップ。どちらもなければ、レビュー不足など CI 以外の条件で止まっているので、`gh pr view <number> --json reviewDecision` の結果とあわせて報告し、このPRはスキップ
 - `CLEAN` → マージ実行へ
 - `DIRTY` → merge conflict。ユーザーに報告してこのPRはスキップ
-- `UNSTABLE` → CIが失敗している。ユーザーに報告してこのPRはスキップ
+- `UNSTABLE` → 成功していないチェックがある。`gh pr checks <number>` で確認し、実行中なら CI待機へ。失敗していればユーザーに報告してこのPRはスキップ
 - `UNKNOWN` → GitHubが計算中。`sleep 10` して再取得する（最大3回）
 
 ##### ブランチ更新（baseブランチをマージ）

@@ -7,7 +7,7 @@ argument-hint: "<message-or-context>"
 
 著者の口調・トーンで文章を書くスキル。
 
-口調のリファレンスは `references/slack-voice.md` を参照すること。社内文書のトーンは `references/formal-voice.md` を参照すること。
+口調のリファレンスは `references/slack-voice.md` を参照すること。社内文書のトーンは `references/formal-voice.md` を参照すること。文体ルールは `~/.agents/AGENTS.md` に従う。
 
 ## 対象
 
@@ -49,7 +49,7 @@ argument-hint: "<message-or-context>"
 
 ### Step 3: 書く
 
-リファレンスの実例を参考に、著者の口調で書く。
+リファレンスの作例を参考に、著者の口調で書く。
 
 ### Step 4: 事実を裏取りする
 

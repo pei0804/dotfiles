@@ -123,12 +123,10 @@ description: 技術記事の執筆を支援する。記事の構成設計、下�
 
 ```
 固有名詞チェック結果:
-- `filter_partition` → ✅ 初出時に「数億レコードの差分処理のために作ったマクロ」と説明済み
-- `get_warehouse` → ✅ 初出時に「開発と本番でウェアハウスサイズを切り替えるマクロ」と説明済み
-- `filter_partition_for_cumulative_type` → ❌ 説明なしで登場 → 修正する
+- `filter_partition` → OK: 初出時に「数億レコードの差分処理のために作ったマクロ」と説明済み
+- `get_warehouse` → OK: 初出時に「開発と本番でウェアハウスサイズを切り替えるマクロ」と説明済み
+- `filter_partition_for_cumulative_type` → NG: 説明なしで登場 → 修正する
 ```
-
-これらは人に指摘されるまでもないことだ。セルフレビューで100%潰す。
 
 ## 注意事項
 

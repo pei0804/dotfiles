@@ -2,21 +2,19 @@
 description: |
   指定したメンバー（メールアドレス）の空き時間を Google Calendar から探索し、
   条件に合う候補枠を提示してユーザーが選んだ枠で予定を作成するスキル。
-  予定のタイトル・公開レベル（Private/Public）・Google Meet の有無は
-  毎回ユーザーに確認して決める。
-  「日程調整して」「空いてる時間探して」「○○さんと△△さんの予定合わせて」
-  「打ち合わせの時間押さえて」「ミーティング設定して」「会議入れといて」
-  「△△さんと1時間で打ち合わせ組んで」などと言われたときに使う。
-  既存の予定を見るだけ・1人の予定確認だけなら Google Calendar を直接使えばよく、
-  このスキルは「複数メンバーの空き探索から予定確定まで」を一気通貫でやるとき専用。
-  例外として、終日予定・不在ブロック（「終日で入れて」「不在にして」「休みを
-  カレンダーに入れて」）を create_event で作るときも、末尾のリファレンスを
-  参照するためにこのスキルを開く。
+  「日程調整して」「○○さんと△△さんの予定合わせて」「会議入れといて」のように、
+  複数メンバーの空き探索から予定確定までを頼まれたときに使う。
+  終日予定・不在ブロック（「終日で入れて」「休みをカレンダーに入れて」）を作るときも、
+  末尾のリファレンスを参照するためにこのスキルを開く。
+  既存の予定を見るだけ・1人の予定確認だけなら Google Calendar を直接使う。
 argument-hint: "<メールアドレス...> <期間・所要時間などの条件>"
 allowed-tools:
   - mcp__claude_ai_Google_Calendar__suggest_time
   - mcp__claude_ai_Google_Calendar__create_event
   - mcp__claude_ai_Google_Calendar__list_calendars
+  - mcp__Google_Calendar__suggest_time
+  - mcp__Google_Calendar__create_event
+  - mcp__Google_Calendar__list_calendars
 ---
 
 # 日程調整（空き時間探索 → 予定作成）

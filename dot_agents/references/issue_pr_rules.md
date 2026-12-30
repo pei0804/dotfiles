@@ -2,7 +2,7 @@
 
 ### State the Assumed Reader
 
-Decide who an Issue or PR is written for before drafting it, and confirm that reader with the user.
+Decide who an Issue or PR is written for before drafting it. When the request or context settles the reader, state it and start writing; ask the user only when it does not.
 
 - Name the reader's role and team, and state what knowledge can be taken as given
 - Write it into the background section as prose — do not add a separate "Assumed Reader" heading

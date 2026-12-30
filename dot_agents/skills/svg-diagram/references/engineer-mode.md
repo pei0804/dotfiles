@@ -102,10 +102,10 @@
 
 1 つの図で、抽象度（粒度）を混在させない。
 
-❌ 悪い例:
+悪い例:
 - 同じ図に「Web Layer」（広い概念）と「UserController#login()」（メソッドレベル）を混在
 
-✅ よい例:
+よい例:
 - 「Web Layer」レベルで揃える、または「Controller / Service / Repository」レベルで揃える
 
 混在したいときは、図を分けるか、ネスト表現（C4 model のように）でレベルを明示する。
@@ -120,7 +120,7 @@
 
 ## 例: 「マイクロサービスへの移行」
 
-✅ Engineer 寄りの描き方:
+Engineer 寄りの描き方:
 - C4 Container 図で「移行前」と「移行後」を左右に並べる
 - 移行前: `Monolith (Java)` 箱、その中に Controller / Service / Repository が積層
 - 移行後: 7 つの Service 箱、`API Gateway (Kong)` を経由してアクセス、`Message Broker (Kafka)` で非同期連携

@@ -52,8 +52,10 @@ Markdown を PDF にエクスポートするスキル。`docs/` の検討メモ�
 4. 一時 HTML を削除する。
 
    ```bash
-   rm -f "$TMP"
+   command rm -f "$TMP"
    ```
+
+   `command` を付けるのは、`rm` が `trash` にエイリアスされていて `-f` を受け取れないため。
 
 5. 生成した PDF を Read で 1〜2 ページ確認し（日本語・図・表が崩れていないか）、必要なら `open "$OUT"` で開く。
 

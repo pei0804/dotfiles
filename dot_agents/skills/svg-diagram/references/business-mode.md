@@ -39,7 +39,7 @@
    - クラウド: ☁️
    - 歯車: ⚙️
    - チェック: ✅ / ✔️
-   - フォントサイズ 32〜64px で `<text>` 要素として配置すれば崩れない
+   - フォントサイズ 48〜64px で `<text>` 要素として配置すれば崩れない
 
 2. **公開アイコンセットの SVG パスを埋め込む**: Material Icons (https://fonts.google.com/icons)、Heroicons、Lucide など。`<path d="...">` を `<defs><symbol>` でまとめて `<use>` で配置。
 
@@ -91,10 +91,10 @@
 
 ## 例: 「マイクロサービスへの移行」
 
-❌ Engineer 寄りの描き方（business には不向き）:
+Engineer 寄りの描き方（business には不向き）:
 - モノリスのコンテナ図と、移行後の 7 つのサービス + API Gateway + Service Mesh + Message Broker を厳密に描く
 
-✅ Business 寄りの描き方:
+Business 寄りの描き方:
 - 左に「大きな箱 1 つ」（モノリス）、人型がそれを使っている絵
 - 真ん中に矢印「分割していく」
 - 右に「小さな箱 3 つ」（実際は 7 つでも、伝わる粒度に丸める）、人型が並列に使えている絵

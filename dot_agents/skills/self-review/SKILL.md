@@ -74,25 +74,30 @@ gh api user --jq .login
 ```
 ## レビューサマリー
 
-**対象:** PR #<number> — <title>
-**結論:** Approved / Changes Requested / Comments
+- 対象
+    - PR #<number>（<title>）
+- 結論
+    - Approved / Changes Requested / Comments
+- 全体評価
+    - [良い点を2-3行で]
 
-**全体評価:** [良い点を2-3行で]
+### 要検討（3つ以内）
 
-**要検討（3つ以内）:**
 1. 指摘: [問題の説明]
    なぜ: [なぜ問題か]
    改善案: [具体的な対応策。変更前後の文面またはコードを diff で書く]
    場所: [パーマリンク または "PR 本文" / "全体"]
    カテゴリ: design | behavior | naming | typo | other
 
-**軽微:**
+### 軽微
+
 - 指摘: [...]
   改善案: [変更前後を diff で書く]
   場所: [パーマリンク]
   カテゴリ: design | behavior | naming | typo | other
 
-**Good:**
+### Good
+
 - [積極的に評価したい判断・設計]
 ```
 
@@ -188,13 +193,16 @@ git push origin <head-ref>
 ```
 ## セルフレビュー完了
 
-**適用済み（コミット）:**
+### 適用済み（コミット）
+
 - <commit-hash>: [変更内容の概要]
 
-**自動適用した typo:**
-- `path:line` — "<before>" → "<after>"
+### 自動適用した typo
 
-**スキップした指摘:**
+- `path:line` "<before>" → "<after>"
+
+### スキップした指摘
+
 - 指摘 N: [理由]
 ```
 
