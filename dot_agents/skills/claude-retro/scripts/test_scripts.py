@@ -52,6 +52,7 @@ class ExtractTurns(unittest.TestCase):
             user('DROP peer', 5, origin={'kind': 'peer'}),
             user('DROP headless', 4, entrypoint='sdk-cli'),
             user('<task-notification>DROP</task-notification>', 3),
+            user('[Request interrupted by user for tool use] DROP', 3),
             user([{'type': 'tool_result', 'tool_use_id': 't', 'content': 'DROP'}], 2),
         ]}).stdout
         self.assertIn('KEEP', out)
@@ -78,12 +79,22 @@ class ExtractTurns(unittest.TestCase):
         ]}).stdout
         self.assertIn('- 直前: どちらにしますか？\n- 選択: 案 A', out)
 
+    def test_instruction_given_when_rejecting_a_tool_is_kept_once(self):
+        rejection = ("The user doesn't want to proceed with this tool use. "
+                     'To tell you how to proceed, the user said:\n先にテストを流して')
+        records = [
+            assistant(9, {'type': 'text', 'text': 'push します。'},
+                      {'type': 'tool_use', 'id': 't', 'name': 'Bash', 'input': {}}),
+            user([{'type': 'tool_result', 'tool_use_id': 't', 'is_error': True, 'content': rejection}], 8)]
+        out = extract({'original': records, 'fork': records}).stdout
+        self.assertEqual(out.count('- 直前: push します。\n- 却下: 先にテストを流して'), 1)
+
     def test_used_skills_are_listed(self):
         out = extract({'a': [user('x', 9), assistant(8, {'type': 'tool_use', 'id': 't', 'name': 'Skill',
                                                          'input': {'skill': 'merge-pr'}})]}).stdout
         self.assertIn('Skill:merge-pr×1', out)
 
-    def test_message_copied_into_a_resumed_session_is_listed_once(self):
+    def test_message_copied_into_a_forked_session_is_listed_once(self):
         out = extract({'a': [user('ONCE', 10)], 'b': [user('ONCE', 10), user('later', 5)]}).stdout
         self.assertEqual(out.count('ONCE'), 1)
 
@@ -111,13 +122,21 @@ class RecentChanges(unittest.TestCase):
         return subprocess.run([sys.executable, HERE / 'recent_changes.py', *args],
                               input=markdown, capture_output=True, text=True)
 
-    def test_lists_recent_features_with_version_and_date(self):
+    def changelog(self):
         recent, old = NOW - timedelta(days=5), NOW - timedelta(days=400)
-        markdown = (f'**2.0.1**\n\n{recent:%B} {recent.day}, {recent.year}\n\n**Added**\n\n'
-                    '* Added `/new` command\n* Fixed a crash\n\n'
+        return (f'**2.0.1**\n\n{recent:%B} {recent.day}, {recent.year}\n\n**Added**\n\n'
+                    '* Added `/new` command: try it\n* Windows: Added sound\n* Fixed a crash in `/new`\n\n'
                     f'**1.0.0**\n\n{old:%B} {old.day}, {old.year}\n\n* Added `/old` command\n')
-        out = self.run_script(markdown).stdout
-        self.assertEqual(out, f'2.0.1 {recent:%Y-%m-%d} Added `/new` command\n')
+
+    def test_kind_lists_only_recent_entries_of_that_kind(self):
+        day = f'{NOW - timedelta(days=5):%Y-%m-%d}'
+        self.assertEqual(self.run_script(self.changelog(), '--kind', 'Added').stdout,
+                         f'2.0.1 {day} Added `/new` command: try it\n2.0.1 {day} Windows: Added sound\n')
+
+    def test_searching_a_feature_name_also_finds_its_fixes(self):
+        out = self.run_script(self.changelog(), '--grep', '/new').stdout
+        self.assertIn('Fixed a crash in `/new`', out)
+        self.assertNotIn('sound', out)
 
     def test_fails_on_an_unreadable_page(self):
         self.assertNotEqual(self.run_script('<html></html>').returncode, 0)

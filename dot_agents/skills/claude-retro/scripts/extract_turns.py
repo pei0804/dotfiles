@@ -11,12 +11,13 @@ from pathlib import Path
 BEFORE_CHARS = 400
 TYPED_CHARS = 600
 
-# スキルやコマンドの本文、通知、フックの出力は、発言と同じ type: user で記録される
+# スキルやコマンドの本文、通知、中断の印は、発言と同じ type: user で記録される
 NOT_TYPED_PREFIXES = (
     '<task-notification', '<system-reminder', '<local-command', '<bash-stdout', '<bash-stderr',
     'Caveat: The messages below', 'Base directory for this skill:',
-    'This session is being continued from a previous conversation',
+    'This session is being continued from a previous conversation', '[Request interrupted by user',
 )
+REJECTED_WITH_FEEDBACK = 'the user said:\n'
 COMMAND_NAME = re.compile(r'<command-name>\s*(.*?)\s*</command-name>', re.S)
 COMMAND_ARGS = re.compile(r'<command-args>\s*(.*?)\s*</command-args>', re.S)
 SYSTEM_REMINDER = re.compile(r'<system-reminder>.*?</system-reminder>', re.S)
@@ -132,18 +133,26 @@ def read_session(path, since, seen):
             if not in_range:
                 continue
             for result in blocks(record, 'tool_result'):
-                question = questions.pop(result.get('tool_use_id'), None)
-                if question is not None:
-                    answer = result.get('content')
-                    session['turns'].append({
-                        'time': time, 'gap': None, 'kind': '選択',
-                        'before': tail(question, BEFORE_CHARS),
-                        'text': head(text_of(answer), TYPED_CHARS)})
+                tool_id, answer = result.get('tool_use_id'), text_of(result.get('content'))
+                question = questions.pop(tool_id, None)
+                _, rejected, feedback = answer.partition(REJECTED_WITH_FEEDBACK)
+                if record.get('isSidechain') or tool_id in seen:
+                    continue
+                if result.get('is_error') and rejected:
+                    kind, context, text = '却下', before, feedback
+                elif question is not None:
+                    kind, context, text = '選択', question, answer
+                else:
+                    continue
+                seen.add(tool_id)
+                session['turns'].append({
+                    'time': time, 'gap': None, 'kind': kind,
+                    'before': tail(context, BEFORE_CHARS), 'text': head(text, TYPED_CHARS)})
 
             text = typed_text(record)
             if text is None:
                 continue
-            # 再開や分岐をしたセッションは、元の発言を同じ uuid のまま写して持つ
+            # 分岐したセッション（/branch、--fork-session）は、元の発言を同じ uuid のまま写して持つ
             key = record.get('uuid') or (record.get('timestamp'), text)
             if key in seen:
                 continue
